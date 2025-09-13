@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ post.title }}</title>
+</head>
+<body>
+    <h1>{{ post.title }}</h1>
+
+    <p><strong>Дата публікації:</strong> {{ post.published_date }}</p>
+
+    <p><strong>Автор:</strong>
+        <a href="{% url 'blog:posts_by_author' post.author.id %}">
+            {{ post.author.name }}
+        </a>
+    </p>
+
+    <div>
+        <p>{{ post.content }}</p>
+    </div>
+
+    <h2>Коментарі</h2>
+    <ul>
+        {% for comment in post.comments.all %}
+            <li>
+                <strong>{{ comment.author_name }},</strong>
+                ({{ comment.created_date }}): <br>
+                {{ comment.text }}
+            </li>
+        {% empty %}
+            <li>Коментарів поки немає</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{% url 'blog:post_list' %}">← Назад до списку постів</a></p>
+</body>
+</html>
